@@ -1,0 +1,21 @@
+flowchart LR
+    subgraph TRAIN["Entrenamiento: CheXpert"]
+        direction TB
+        T1[Stanford University<br/>California, USA]
+        T2[191,027 radiografias<br/>frontales]
+        T3[Etiquetado NLP +<br/>validacion por radiologos]
+        T4[AUC = 0.869]
+        T1 --> T2 --> T3 --> T4
+    end
+
+    subgraph TEST["Validacion Externa: NIH"]
+        direction TB
+        N1[NIH Clinical Center<br/>Washington D.C., USA]
+        N2[5,000 radiografias<br/>muestra aleatoria]
+        N3[Etiquetado NLP<br/>automatico]
+        N4[AUC = 0.797]
+        N1 --> N2 --> N3 --> N4
+    end
+
+    TRAIN -->|Modelo entrenado<br/>aplicado sin ajuste| TEST
+    TEST --> R[Drop 7.2%<br/>Generalizacion moderada<br/>Aceptable para screening]

@@ -1,0 +1,9 @@
+flowchart TD
+    A[Modelo entrenado] --> B[AUC-ROC Multi-label<br/>Bootstrap CI 95%]
+    A --> C[Fairness Audit<br/>AUC por sexo]
+    A --> D[Grad-CAM<br/>Mapas de calor]
+    A --> E[Validacion externa<br/>NIH ChestX-ray14]
+    B --> F[Resultados consolidados]
+    C --> F
+    D --> F
+    E --> F

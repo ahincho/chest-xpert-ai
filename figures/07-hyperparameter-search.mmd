@@ -1,0 +1,5 @@
+flowchart LR
+    A[Configuracion Sweep<br/>Grid Search] --> B[W&B Controller<br/>Asigna configs]
+    B --> C[Agentes de entrenamiento<br/>lr, epochs]
+    C --> D[Mejor configuracion]
+    D --> E[Fine-Tuning Diferencial<br/>Backbone lr=1e-5<br/>Clasificador lr=1e-3]

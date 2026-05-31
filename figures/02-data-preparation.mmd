@@ -1,0 +1,24 @@
+flowchart LR
+    subgraph Entrada
+        A1[CheXpert v1.0-small<br/>223,414 imagenes]
+    end
+
+    subgraph Limpieza
+        B1[U-Zeros: -1 a 0]
+        B2[NaN a 0]
+        B3[Codificacion sexo]
+    end
+
+    subgraph Filtrado
+        C1[Solo vistas frontales]
+        C2[5 patologias objetivo]
+        C3[191,027 muestras]
+    end
+
+    subgraph DataLoaders
+        D1[Custom Dataset]
+        D2[Resize 224x224]
+        D3[Batch=32, Workers=4]
+    end
+
+    Entrada --> Limpieza --> Filtrado --> DataLoaders

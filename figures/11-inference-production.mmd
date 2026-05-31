@@ -1,0 +1,12 @@
+flowchart TD
+    A[Medico sube radiografia<br/>via interfaz web] --> B[Frontend Angular<br/>Convierte a base64]
+    B --> C[POST /predict<br/>FastAPI Backend]
+    C --> D[Preprocesamiento<br/>Grayscale + Resize 224x224]
+    D --> E[ONNX Runtime<br/>Normalizacion embebida<br/>Inferencia ~20ms]
+    E --> F{Probabilidad > umbral?}
+    F -->|Si| G[Alerta: patologia detectada<br/>Priorizar lectura humana]
+    F -->|No| H[Estudio normal<br/>Cola de revision estandar]
+    G --> I[POST /explain<br/>Grad-CAM ~150ms]
+    I --> J[Mapa de calor<br/>sobre radiografia]
+    J --> K[Radiologo valida<br/>region anatomica]
+    H --> L[Radiologo revisa<br/>en orden de llegada]

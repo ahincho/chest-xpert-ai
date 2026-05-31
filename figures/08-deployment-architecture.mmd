@@ -1,0 +1,5 @@
+flowchart LR
+    A[Frontend Angular<br/>Carga de imagen] -->|HTTP POST| B[Backend FastAPI<br/>Preprocesamiento]
+    B --> C[ONNX Runtime<br/>Inferencia]
+    C --> B
+    B -->|JSON| A

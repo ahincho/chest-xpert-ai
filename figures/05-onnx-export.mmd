@@ -1,0 +1,5 @@
+flowchart LR
+    A[Modelo PyTorch<br/>entrenado] --> B[Production Wrapper<br/>Preprocesamiento embebido]
+    B --> C[torch.onnx.export<br/>opset 17]
+    C --> D[Verificacion ONNX]
+    D --> E[ONNX Runtime<br/>Inferencia en produccion]

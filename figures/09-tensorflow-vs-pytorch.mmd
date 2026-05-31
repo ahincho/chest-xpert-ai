@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph TF["TensorFlow Original"]
+        direction TB
+        TF1[DenseNet121 ImageNet]
+        TF2[ImageDataGenerator]
+        TF3[Transforms basicos]
+        TF4[tf.keras.metrics.AUC]
+        TF5[SavedModel]
+        TF6["AUC = 0.806"]
+        TF1 --> TF2 --> TF3 --> TF4 --> TF5 --> TF6
+    end
+
+    subgraph PT["PyTorch + MLOps"]
+        direction TB
+        PT1[DenseNet121 TorchXRayVision]
+        PT2[Custom Dataset + DataLoader]
+        PT3[Augmentation medico-consciente]
+        PT4[torchmetrics MultilabelAUROC]
+        PT5[ONNX Runtime]
+        PT6["AUC = 0.869 (+8.4%)"]
+        PT1 --> PT2 --> PT3 --> PT4 --> PT5 --> PT6
+    end

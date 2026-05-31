@@ -1,0 +1,11 @@
+flowchart TD
+    A[Etiqueta incierta en reporte<br/>radiologico: -1] --> B{Estrategia de<br/>manejo}
+    B -->|U-Zeros| C[Reemplazar -1 por 0<br/>Incertidumbre = Negativo]
+    B -->|U-Ones| D[Reemplazar -1 por 1<br/>Incertidumbre = Positivo]
+    B -->|U-Self-Trained| E[Entrenar modelo base<br/>Reetiquetar con predicciones<br/>Reentrenar]
+    C --> F[Conservador<br/>Reduce falsos positivos<br/>Baseline del paper original]
+    D --> G[Agresivo<br/>Maximiza sensibilidad<br/>Mejor para cuidados criticos]
+    E --> H[Sofisticado<br/>Mayor costo computacional<br/>Multiples rondas]
+    F --> I[Seleccionada para<br/>este proyecto]
+
+    style I fill:#e8f5e9,stroke:#388e3c

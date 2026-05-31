@@ -1,0 +1,12 @@
+flowchart TD
+    A[Descarga Dataset CheXpert] --> B[Limpieza de Datos]
+    B --> C[Analisis Exploratorio]
+    C --> D[Preparacion de Datos]
+    D --> E[Entrenamiento del Modelo]
+    E --> F[Busqueda de Hiperparametros]
+    F --> G[Fine-Tuning Diferencial]
+    G --> H[Evaluacion y Fairness]
+    H --> I[Explicabilidad Grad-CAM]
+    I --> J[Validacion Externa]
+    J --> K[Exportacion ONNX]
+    K --> L[Despliegue en Produccion]

@@ -1,0 +1,10 @@
+flowchart TD
+    S([Inicio]) --> T[Entrenamiento 1 epoca]
+    T --> V[Validacion: Loss + AUC]
+    V --> ES{Mejoro AUC?}
+    ES -->|Si| SAVE[Guardar mejor modelo]
+    SAVE --> CHK{Epoca 20?}
+    ES -->|No, patience>=5| STOP([Early Stop])
+    ES -->|No, patience<5| CHK
+    CHK -->|No| T
+    CHK -->|Si| FIN([Fin])

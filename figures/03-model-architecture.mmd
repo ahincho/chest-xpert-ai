@@ -1,0 +1,9 @@
+flowchart TD
+    I[Imagen 1x224x224] --> B[DenseNet121 TorchXRayVision<br/>Pre-entrenado, congelado]
+    B --> FM[Feature Maps 1024x7x7]
+    FM --> P[AdaptiveAvgPool2d]
+    P --> V[Vector 1024]
+    V --> L1[Linear 1024-512 + BN + ReLU + Dropout]
+    L1 --> L2[Linear 512-256 + BN + ReLU + Dropout]
+    L2 --> L3[Linear 256-5 + Sigmoid]
+    L3 --> O[5 Probabilidades]
